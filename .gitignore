@@ -1,0 +1,39 @@
+# ===== 安全:环境与凭据文件(绝不上传)=====
+.env
+.env.*
+*.env
+*.credentials.yaml
+.credentials.yaml
+credentials.yaml
+settings.yaml
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.ppk
+*secret*
+*credential*
+token*
+auth.json
+.git-credentials
+.netrc
+.npmrc
+**/.npmrc
+
+# ===== IDE / 系统 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# ===== 构建与本地 =====
+node_modules/
+dist/
+build/
+*.log
+
+# 本地发布工作文件
+release-notes-*.md

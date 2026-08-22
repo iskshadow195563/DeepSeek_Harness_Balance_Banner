@@ -1,0 +1,8 @@
+# deepseek-balance-banner bundle patch: 声明本包为 dsh profile bundle。
+# 安装方式:
+#   dsh plugin --profile web add <npm包名|github:owner/repo#ref|本地路径>
+# 安装后 loader 用包名解析主入口 deepseek-balance-banner.mjs,并挂载
+# /dsb-balance/* 路由 + 注入页面脚本。
+- insert:
+    - id: deepseek-balance-banner
+      name: 'deepseek-balance-banner'

@@ -1,0 +1,35 @@
+{
+  "name": "deepseek-balance-banner",
+  "description": "页面顶部右侧(主题切换按钮左侧)显示 DeepSeek 余额横幅,同时展示 USD 与 CNY(dsh web 插件)",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "deepseek-balance-banner.mjs",
+  "exports": {
+    ".": "./deepseek-balance-banner.mjs",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "balance",
+    "banner"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iskshadow195563/DeepSeek_Harness_Balance_Banner.git"
+  },
+  "files": [
+    "deepseek-balance-banner.mjs",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ]
+}
