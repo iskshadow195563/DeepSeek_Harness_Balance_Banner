@@ -261,6 +261,34 @@ setInterval(refresh, 60000)
 updatePeakTag()
 setInterval(updatePeakTag, 60000)
 
+/** 动态避让:把横幅放到顶部右半区按钮群(主题切换/Session log 等)的左侧,永不重叠。 */
+function relocate() {
+  try {
+    var winW = window.innerWidth || document.documentElement.clientWidth || 1280
+    var leftBound = Infinity
+    var nodes = document.querySelectorAll('button, [role="button"], a, [role="tab"]')
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i]
+      if (node.closest && node.closest('.dsbb-root')) continue
+      var r = node.getBoundingClientRect()
+      if (r.width <= 0 || r.height <= 0) continue
+      if (r.top < 48 && r.right > winW * 0.55 && r.left < winW - 8 && r.left < leftBound) {
+        leftBound = r.left
+      }
+    }
+    var w = root.offsetWidth || 0
+    if (isFinite(leftBound) && leftBound < winW) {
+      root.style.right = 'auto'
+      root.style.left = Math.max(4, leftBound - w - 12) + 'px'
+    } else {
+      root.style.left = 'auto'
+      root.style.right = '100px'
+    }
+  } catch (e) {}
+}
+relocate()
+setInterval(relocate, 1500)
+
 // 调试/演示:URL 带 ?dsb-demo=1 时循环播放扣款/充值动画,并放置常驻预览大字
 try {
   if (new URLSearchParams(location.search).get('dsb-demo') === '1') {
