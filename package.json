@@ -1,7 +1,7 @@
 {
   "name": "deepseek-balance-banner",
-  "description": "页面顶部右侧(主题切换按钮左侧)显示 DeepSeek 余额横幅,同时展示 USD 与 CNY(dsh web 插件)",
-  "version": "1.1.1",
+  "description": "DeepSeek balance banner for DSH: top-right USD/CNY balance chips with damage/gain animations and peak/valley detection",
+  "version": "1.1.2",
   "type": "module",
   "main": "deepseek-balance-banner.mjs",
   "exports": {
