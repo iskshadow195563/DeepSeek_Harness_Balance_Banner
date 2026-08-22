@@ -18,7 +18,7 @@ if (window.__dshBalanceBanner) return
 window.__dshBalanceBanner = true
 
 var css = [
-  '.dsbb-root{position:fixed;top:8px;right:100px;z-index:2147482990;display:flex;align-items:center;gap:6px;' +
+  '.dsbb-root{position:fixed;top:12px;right:100px;z-index:2147482990;display:flex;align-items:center;gap:6px;' +
     'font-family:inherit;user-select:none;pointer-events:auto}',
   '.dsbb-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;' +
     'background:var(--dsw-alias-bg-overlay);border:1px solid var(--dsw-alias-border-l2);' +
@@ -272,7 +272,8 @@ function relocate() {
       if (node.closest && node.closest('.dsbb-root')) continue
       var r = node.getBoundingClientRect()
       if (r.width <= 0 || r.height <= 0) continue
-      if (r.top < 48 && r.right > winW * 0.55 && r.left < winW - 8 && r.left < leftBound) {
+      // 只认顶部右 28% 区域内的按钮(主题切换 / Session log 等),排除横跨全宽的提示条
+      if (r.top < 48 && r.left > winW * 0.72 && r.left < winW - 8 && r.left < leftBound) {
         leftBound = r.left
       }
     }
