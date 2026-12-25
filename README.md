@@ -127,7 +127,7 @@ gh release create v1.1.0 --title "v1.1.0" --notes "变更: ..." ./deepseek-balan
 
 ## License
 
-MIT License — see [LICENSE](LICENSE).
+[MITNC-1.1](LICENSE) (MIT + No Capture; source-available, not OSI open source). See [LICENSE](LICENSE) for the full terms.
 
 ---
 
